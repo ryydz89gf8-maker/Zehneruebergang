@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zehnerübergang – Klasse 1</title>
+  <style>
+    :root{--bg:#fff8e7;--card:#ffffff;--ink:#263238;--muted:#667085;--accent:#2563eb;--good:#15803d;--bad:#b91c1c;--ten:#e0f2fe;--rest:#fde68a;--line:#d0d5dd;--redLight:#fca5a5;--redDark:#dc2626;--blue:#60a5fa}
+    *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,#fff8e7,#eef6ff);color:var(--ink)}
+    .wrap{max-width:980px;margin:auto;padding:18px}.top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.brand{display:flex;gap:12px;align-items:center}.logo{font-size:42px}.pill{padding:8px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:700}.card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 8px 24px #00000012;padding:18px;margin:16px 0}.task{font-size:clamp(36px,8vw,72px);text-align:center;font-weight:900;letter-spacing:.02em}.sub{color:var(--muted);text-align:center}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.step{border:2px solid var(--line);border-radius:20px;padding:16px}.step h2{margin:0 0 8px;font-size:20px}.numberRow{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:12px 0}.num{width:48px;height:48px;border-radius:16px;border:2px solid var(--line);background:white;font-size:24px;font-weight:900;cursor:pointer}.num:hover,.num.sel{border-color:var(--accent);transform:translateY(-1px)}.tenframe{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;max-width:600px;margin:12px auto}.dot{aspect-ratio:1;border:2px solid #94a3b8;border-radius:50%;background:#fff}.dot.a{background:var(--blue)}.dot.fill{background:var(--redLight)}.dot.b{background:var(--redDark)}.dot.empty{background:#fff}.term-a{color:#1d4ed8}.term-b{border:5px solid var(--redLight);border-radius:18px;padding:0 .18em;background:#fff7f7}.split-light{color:#991b1b;background:var(--redLight);border-radius:14px;padding:0 .18em}.split-dark{color:white;background:var(--redDark);border-radius:14px;padding:0 .18em}.equation{font-size:clamp(30px,6vw,54px);font-weight:900;text-align:center;line-height:1.35}.eqline{margin:10px auto;padding:8px 12px;border-radius:18px;max-width:560px;background:#fff}.eqline.main{background:#f8fafc;border:2px solid var(--line)}.feedback{min-height:58px;padding:14px;border-radius:18px;background:#f8fafc;text-align:center;font-size:20px;font-weight:750}.ok{background:#dcfce7;color:var(--good)}.no{background:#fee2e2;color:var(--bad)}button.big{border:0;border-radius:18px;padding:14px 18px;font-size:20px;font-weight:900;background:var(--accent);color:#fff;cursor:pointer}button.secondary{background:#fff;color:var(--ink);border:2px solid var(--line)}.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.small{font-size:14px;color:var(--muted)}.teacher details{margin-top:8px}.stars{font-size:28px}.hidden{display:none}@media(max-width:760px){.grid{grid-template-columns:1fr}.tenframe{grid-template-columns:repeat(5,1fr);max-width:340px}.num{width:44px;height:44px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="top">
+      <div class="brand"><div class="logo">🧮</div><div><h1>Zehnerübergang</h1><div class="small">Erst bis 10, dann weiter – mit Sicht auf Zerlegung und Zwanzigerfeld</div></div></div>
+      <div class="pill">⭐ <span id="score">0</span> richtig</div>
+    </div>
+
+    <section class="card">
+      <div class="task" id="task">8 + 5</div>
+      <div class="sub">Finde den Weg über die 10. Nicht zählen – geschickt zerlegen!</div>
+      <div class="tenframe" id="frame"></div>
+      <div class="equation" id="path">8 + 5 = 8 + __ + __ = 10 + __ = __</div>
+    </section>
+
+    <section class="grid">
+      <div class="step">
+        <h2>1. Wie viel fehlt bis 10?</h2>
+        <div class="small">Wähle den ersten Teil der zweiten Zahl.</div>
+        <div class="numberRow" id="needBtns"></div>
+      </div>
+      <div class="step">
+        <h2>2. Wie viel bleibt übrig?</h2>
+        <div class="small">Zerlege die zweite Zahl passend.</div>
+        <div class="numberRow" id="restBtns"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div id="feedback" class="feedback">Los geht’s! Schau zuerst: Wie kommst du zur 10?</div>
+      <div class="controls" style="margin-top:14px">
+        <button class="big" id="check">Prüfen</button>
+        <button class="big secondary" id="hint">Tipp</button>
+        <button class="big secondary" id="next">Neue Aufgabe</button>
+      </div>
+      <p class="small" id="explain"></p>
+    </section>
+
+    <section class="card teacher">
+      <h2>Für Lehrkräfte / Eltern</h2>
+      <p>Die App übt Plusaufgaben im Zahlraum bis 20 mit Zehnerübergang. Sie fokussiert nicht auf schnelles Raten, sondern auf Darstellungswechsel: Aufgabe ↔ Zerlegung ↔ Zwanzigerfeld ↔ Rechenweg.</p>
+      <details><summary>Didaktische Leitideen</summary>
+        <ul>
+          <li>tragfähige Zahlvorstellungen im Zahlraum bis 20, Zahlzerlegungen und Darstellungen aufbauen</li>
+          <li>nicht-zählende Strategien anbahnen: Zahlenfreund zur 10 finden, zweiten Summanden zerlegen</li>
+          <li>„bis 10 anfüllen, dann weiter“ als Strategie sichtbar machen, ohne andere Wege grundsätzlich auszuschließen</li>
+          <li>Automatisierung erst nach Verstehen: Feedback erklärt den Weg in zwei Schritten</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+
+<script>
+const tasks=[]; for(let a=6;a<=9;a++){ for(let b=2;b<=9;b++){ if(a+b>10 && a+b<=18) tasks.push([a,b]); }}
+let a=8,b=5,need=null,rest=null,score=0;
+const $=id=>document.getElementById(id);
+function rndTask(){[a,b]=tasks[Math.floor(Math.random()*tasks.length)]; need=null; rest=null; render();}
+function buttons(id,max,kind){ const el=$(id); el.innerHTML=''; for(let i=0;i<=max;i++){ const bt=document.createElement('button'); bt.className='num'; bt.textContent=i; bt.onclick=()=>{ if(kind==='need') need=i; else rest=i; render(); }; if((kind==='need'?need:rest)===i) bt.classList.add('sel'); el.appendChild(bt);} }
+function renderFrame(){ const frame=$('frame'); frame.innerHTML=''; const n=10-a; const r=b-n; for(let i=1;i<=20;i++){ const d=document.createElement('div'); d.className='dot empty'; if(i<=a) d.className='dot a'; else if(i<=10 && need!==null && i<=a+Math.min(need,n)) d.className='dot fill'; else if(i>10 && rest!==null && i<=10+Math.min(rest,r)) d.className='dot b'; frame.appendChild(d);} }
+function colorNum(value, cls){ return `<span class="${cls}">${value}</span>`; }
+function render(){
+  const n=10-a, r=b-n;
+  const showNeed = need ?? '__';
+  const showRest = rest ?? '__';
+  const done = need===n && rest===r;
+  $('task').innerHTML=`<span class="term-a">${a}</span> + <span class="term-b">${b}</span>`;
+  buttons('needBtns',b,'need');
+  buttons('restBtns',b,'rest');
+  $('path').innerHTML=`
+    <div class="eqline main"><span class="term-a">${a}</span> + <span class="term-b">${b}</span></div>
+    <div class="eqline">= <span class="term-a">${a}</span> + ${colorNum(showNeed,'split-light')} + ${colorNum(showRest,'split-dark')}</div>
+    <div class="eqline">= 10 + ${colorNum(showRest,'split-dark')}</div>
+    <div class="eqline">= ${done ? a+b : '__'}</div>`;
+  renderFrame();
+}
+function setFeedback(txt,cls=''){ const f=$('feedback'); f.className='feedback '+cls; f.textContent=txt; }
+$('check').onclick=()=>{ const n=10-a, r=b-n; if(need===n && rest===r){ score++; $('score').textContent=score; setFeedback(`Richtig! ${a} braucht ${n} bis 10. Von ${b} bleiben ${r}. Also ${a}+${b}=10+${r}=${a+b}.`,'ok'); $('explain').textContent='Super: Du hast die zweite Zahl passend zerlegt.'; } else { setFeedback('Fast. Prüfe zuerst: Wie viel fehlt wirklich bis zur 10?','no'); $('explain').textContent=`Von ${a} bis 10 sind es ${n}. Die ${b} muss also in ${n} und den Rest zerlegt werden.`; }};
+$('hint').onclick=()=>{ const n=10-a; setFeedback(`Tipp: Zähle nicht weiter. Frage: ${a} + wie viel = 10?`); $('explain').textContent=`Der Zahlenfreund zu ${a} ist ${n}. Markiere danach, was von ${b} noch übrig bleibt.`; };
+$('next').onclick=rndTask;
+rndTask();
+</script>
+</body>
+</html>
